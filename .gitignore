@@ -1,38 +1,18 @@
-## Dploy
+# DPLOY — contiene credenciales del servidor, nunca debe versionarse
 dploy.yaml
 
-## Node.js
-lib-cov
-*.seed
+# Dependencias
+node_modules/
+
+# Logs y depuración
+logs/
 *.log
-*.csv
-*.dat
-*.out
-*.pid
-*.gz
-pids
-logs
-results
-npm-debug.log
-node_modules
+npm-debug.log*
 
-## Bower
-src/components
+# Caché de herramientas
+.cache/
+.stylelintcache
 
-## Sass
-.sass-cache
-
-## OS X
+# Sistema operativo
 .DS_Store
-.AppleDouble
-.LSOverride
-Icon
-._*
-.Spotlight-V100
-.Trashes
-
-## Windows
 Thumbs.db
-ehthumbs.db
-Desktop.ini
-$RECYCLE.BIN/

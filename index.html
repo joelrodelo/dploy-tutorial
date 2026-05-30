@@ -1,90 +1,114 @@
-<!DOCTYPE html>
-<html dir="ltr" lang="en">
-<head>
-  <meta charset="utf-8" />
-  <title>Dploy Tutorial by Joel Rodelo</title>
+<!doctype html>
+<html dir="ltr" lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Tutorial de DPLOY · Joel Rodelo</title>
 
-  <meta name="description" content="Dploy tutorial" />
-  <meta name="author" content="Joel Rodelo" />
-  <meta name="keywords" content="deploy, node, js, npm, Joel Rodelo" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+    <meta
+      name="description"
+      content="Tutorial breve sobre cómo usar DPLOY, una herramienta de deployment vía FTP/SFTP construida en Node.js."
+    />
+    <meta name="author" content="Joel Rodelo" />
+    <meta name="keywords" content="deploy, dploy, node, js, npm, ftp, sftp, Joel Rodelo" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f766e" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
 
-  <meta property="og:url" content="http://joelrodelo.com/dploy" />
-  <meta property="og:title" content="Joel Rodelo" />
-  <meta property="og:description" content="Dploy tutorial" />
-  <meta property="og:image" content="http://joelrodelo.com/fb.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://joelrodelo.com/dploy" />
+    <meta property="og:title" content="Tutorial de DPLOY · Joel Rodelo" />
+    <meta
+      property="og:description"
+      content="Tutorial breve sobre cómo usar DPLOY, una herramienta de deployment vía FTP/SFTP construida en Node.js."
+    />
+    <meta property="og:image" content="https://joelrodelo.com/fb.png" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="shortcut icon" type="image/png" href="favicon.png" />
+    <link rel="icon" type="image/png" href="favicon.png" />
 
-  <link href='http://fonts.googleapis.com/css?family=Droid+Serif:400,700' rel='stylesheet' type='text/css'>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Droid+Serif:wght@400;700&display=swap"
+    />
 
-  <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
 
-</head>
+  <body>
+    <main class="container">
+      <h1>
+        Breve tutorial sobre cómo utilizar la herramienta
+        <a href="https://leanmeanfightingmachine.github.io/dploy/" rel="noopener">DPLOY</a>
+      </h1>
 
-<body>
+      <h2>¿Qué es DPLOY?</h2>
+      <p>
+        DPLOY es una herramienta que sirve para hacer
+        <a href="https://es.wikipedia.org/wiki/Implementaci%C3%B3n_de_software" rel="noopener"
+          >deployment</a
+        >
+        vía
+        <a href="https://es.wikipedia.org/wiki/File_Transfer_Protocol" rel="noopener">FTP/SFTP</a>
+        y está construida en
+        <a href="https://nodejs.org/" rel="noopener">Node.js</a>.
+      </p>
 
-  <div class="container">
+      <h3>Instrucciones de uso</h3>
 
-    <h1>Breve tutorial sobre como utilizar la herramienta <a href="http://leanmeanfightingmachine.github.io/dploy/">DPLOY</a></h1>
+      <ol>
+        <li>
+          Instalar <b>DPLOY</b> de manera global, y sus dependencias, mediante:
+          <pre><code>npm install dploy -g</code></pre>
+          <small>
+            Dependiendo de tu instalación de NPM puede ser necesario utilizar el comando "<b
+              >sudo npm install dploy -g</b
+            >".
+          </small>
+        </li>
 
-    <h2>¿Qué es DPLOY?</h2>
-    <p>DPLOY es un herramienta que sirve para hacer <a href="http://en.wikipedia.org/wiki/Software_deployment">deployment</a> vía <a href="http://es.wikipedia.org/wiki/File_Transfer_Protocol">FTP/SFTP</a> y esta construida en <a href="http://nodejs.org/">node.js</a></p>
+        <li>
+          Configura <b>DPLOY</b> en tu proyecto:
+          <pre><code>cd TuProyecto/
+dploy install</code></pre>
+        </li>
 
-    <h3>Instrucciones de uso</h3>
-
-<ol>
-  <li>Instalar <b>DPLOY</b> de manera global, y sus dependencias, mediante:
-    <pre>
-<code>
-npm install dploy -g</code>
-    </pre>
-    <small>Dependiendo de tu instalacion de NPM puede ser necesario utilizar el comando "<b>sudo npm install dploy -g</b>"</small>
-  </li>
-
-  <li>Configura <b>DPLOY</b> en tu proyecto
-    <pre>
-      <code>
-cd TuProyecto/
-dploy install</code>
-    </pre>
-  </li>
-
-  <li><b>DPLOY</b> creará el archivo "<b>dploy.yaml</b>" el cual deberás llenar con la siguiente configuración usando los datos de tu servidor.
-    <pre>
-      <code>
-server_name:
+        <li>
+          <b>DPLOY</b> creará el archivo "<b>dploy.yaml</b>", el cual deberás llenar con la
+          siguiente configuración usando los datos de tu servidor:
+          <pre><code>server_name:
   host: ftp.myserver.com
   user: user
   pass: password
   path:
     local:
-    remote: httpdocs/TuProyecto</code>
-    </pre>
-  </li>
+    remote: httpdocs/TuProyecto</code></pre>
+        </li>
 
-  <li>Recomiendo agregar el archivo "<b>dploy.yaml</b>" al archivo "<b>.gitignore</b>", ya que contiene información importante sobre tu servidor y no queremos que quede accesible.<br><br>Una vez completado este paso importante haremos un "<b>commit</b>" ya que es necesario para hacer el <em>deployment</em>.
-    <pre>
-      <code>
-git init
+        <li>
+          Recomiendo agregar el archivo "<b>dploy.yaml</b>" al archivo "<b>.gitignore</b>", ya que
+          contiene información importante sobre tu servidor y no queremos que quede accesible.<br /><br />
+          Una vez completado este paso importante haremos un "<b>commit</b>", ya que es necesario
+          para hacer el <em>deployment</em>:
+          <pre><code>git init
 git add .
-git commit -m "Initial commit"</code>
-    </pre>
-  </li>
+git commit -m "Initial commit"</code></pre>
+        </li>
 
-  <li>Por ultimo corre el siguiente comando para hacer el "<b>deployment</b> a tu server
-    <pre>
-      <code>
-dploy server_name</code>
-    </pre>
-    <small>Es necesario haber creado la carpeta remota en tu servidor antes de hacer el <em>deploy</em></small>
-  </li>
+        <li>
+          Por último, corre el siguiente comando para hacer el <b>deployment</b> a tu servidor:
+          <pre><code>dploy server_name</code></pre>
+          <small>
+            Es necesario haber creado la carpeta remota en tu servidor antes de hacer el
+            <em>deploy</em>.
+          </small>
+        </li>
+      </ol>
+    </main>
 
-</ol>
-
-  </div>
-
-<h6><a href="http://joelrodelo.com/">Joel Rodelo</a></h6>
-
-</body>
+    <footer>
+      <a href="https://joelrodelo.com/" rel="noopener">Joel Rodelo</a>
+    </footer>
+  </body>
 </html>

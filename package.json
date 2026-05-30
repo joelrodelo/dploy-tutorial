@@ -1,0 +1,27 @@
+{
+  "name": "dploy-tutorial",
+  "version": "1.0.0",
+  "description": "Tutorial breve sobre cómo usar DPLOY, una herramienta de deployment vía FTP/SFTP construida en Node.js.",
+  "author": "Joel Rodelo",
+  "license": "MIT",
+  "homepage": "https://joelrodelo.com/dploy",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/joelrodelo/dploy-tutorial.git"
+  },
+  "private": true,
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint:css": "stylelint \"**/*.css\"",
+    "lint:html": "htmlhint \"**/*.html\"",
+    "lint": "npm run lint:html && npm run lint:css && npm run format:check",
+    "serve": "npx --yes serve ."
+  },
+  "devDependencies": {
+    "htmlhint": "^1.1.4",
+    "prettier": "^3.4.2",
+    "stylelint": "^16.12.0",
+    "stylelint-config-standard": "^36.0.1"
+  }
+}

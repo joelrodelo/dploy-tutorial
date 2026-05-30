@@ -1,134 +1,153 @@
-*,*:after,*:before {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  position: relative;
-  -webkit-box-sizing: border-box;
-  -moz-box-sizing: border-box;
+:root {
+  --color-bg: #fefefe;
+  --color-text: #646464;
+  --color-heading: #323234;
+  --color-link: teal;
+  --color-rule: #ddd;
+  --color-muted: #ccc;
+  --color-code-bg: #343438;
+  --color-code-border: #222;
+  --color-code-text: #eee;
+
+  --font-body: "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif;
+  --font-heading: "Droid Serif", Georgia, serif;
+  --font-mono: "Monaco", "Consolas", monospace;
+
+  --container-width: 560px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0d1117;
+    --color-text: #b9c0c8;
+    --color-heading: #f0f3f6;
+    --color-link: #2dd4bf;
+    --color-rule: #2a2f37;
+    --color-muted: #5b626b;
+    --color-code-bg: #161b22;
+    --color-code-border: #2a2f37;
+    --color-code-text: #e6edf3;
+  }
+}
+
+*,
+*::after,
+*::before {
   box-sizing: border-box;
-  -webkit-font-smoothing: antialiased;
-}
-
-ol, li, p, pre, code {
   margin: 0;
   padding: 0;
 }
 
-
-html, body {
-  overflow-x: hidden;
-  overflow-y: scroll;
-  height: 100%;
-  width: 100%;
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: #fefefe;
-  color: #646464;
-  font-family: "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
   font-size: 100%;
   font-weight: 500;
-  line-height: 1.5;
-  margin: 0;
-  padding: 0;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
-  color: teal;
+  color: var(--color-link);
   font-weight: bold;
   text-decoration: none;
 }
 
-a:hover {
-  /*color: tomato;*/
+a:hover,
+a:focus-visible {
   text-decoration: underline;
 }
 
-a:active {
-  position: relative;
-  top: 1px;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  color: var(--color-heading);
+  line-height: 1.3;
 }
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Droid Serif', Georgia, serif;
-  color: #323234;
-}
-
 
 h1 {
-  font-size: 28px;
+  font-size: clamp(1.5rem, 4vw, 1.75rem);
   margin-bottom: 30px;
-  padding: 0 0 10px 0;
-  border-bottom: 1px solid #ddd;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-rule);
 }
 
 h2 {
-  font-size: 20px;
-  margin: 30px 0 0 0;
+  font-size: 1.25rem;
+  margin-top: 30px;
 }
 
 h3 {
-  font-size: 18px;
+  font-size: 1.125rem;
   text-transform: uppercase;
-  margin: 40px 0 0 0;
   letter-spacing: 1px;
-  font-family: "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif;
+  margin-top: 40px;
+  font-family: var(--font-body);
 }
 
 p {
   margin: 15px 0;
-  font-size: 15px;
-  font-weight: 500;
+  font-size: 0.95rem;
 }
 
 ol {
   margin: 0;
-  padding: 0;
+  padding-left: 1.25rem;
 }
 
 li {
-  margin: 20px auto;
+  margin: 20px 0;
 }
 
 li small {
-  margin: 0 0 30px 0;
   display: block;
-  padding: 0;
+  margin: 0 0 30px;
+  color: var(--color-text);
 }
 
 .container {
+  width: 100%;
+  max-width: var(--container-width);
   margin: 0 auto;
-  padding: 40px 0;
-  width: 520px
+  padding: 40px 20px;
 }
 
-
 pre {
-  position: relative;
-  background: #343438;
-  border: 1px solid #222;
-  border-radius: 4px;
-  padding: 5px 5px 5px 20px;
-  margin: 10px auto;
-  overflow: auto;
-  max-width: 100%;
+  background: var(--color-code-bg);
+  border: 1px solid var(--color-code-border);
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin: 12px 0;
+  overflow-x: auto;
 }
 
 code {
-width: 100%;
-height: auto;
-font-family: "Monaco",monospace,serif;
-font-size: 14px;
-color: #eee;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--color-code-text);
+  white-space: pre;
 }
 
-h6 a {
+footer {
   text-align: center;
-  font-size: 14px;
-  margin: 20px auto 0 auto;
-  display: block;
-  color: #ccc;
+  border-top: 1px solid var(--color-rule);
+  margin-top: 20px;
+}
+
+footer a {
+  display: inline-block;
   padding: 20px;
-  border-top: 1px solid #ddd;
-  font-family: "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  font-family: var(--font-body);
 }
